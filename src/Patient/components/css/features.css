@@ -1,0 +1,77 @@
+.fea{
+    font-family: 'Oswald', sans-serif;
+   
+}
+.fea h1,p,GrLinkNext{
+    color: var(--d_blue);
+    font-weight: 700;
+}
+.card-style{
+    position: relative;
+    z-index: 1;
+    margin-top: 0;
+    border: none;
+    padding-top: 0;
+    border-radius: 25px;
+    box-shadow: 2px 2px 5px 5px rgba(0,0,0, 0.3);
+}
+.card-style::before{
+    border: none;
+    content:  "";
+    width : 10px;
+    height: 100%;
+
+    background-color: white;
+    position: absolute;
+    margin: 0;
+    left: 0;
+    top: 0;
+    z-index: -1;
+    transition: 0.6s all;
+}
+.card-style:hover::before{
+    width: 100%;
+    
+}
+
+.card-style:hover .card-title,
+.card-style:hover .card-text{
+    color: var(--d_blue);
+ 
+}
+#card-img{
+    display: block; 
+    margin-right: auto;
+    margin-left: 20px;
+
+    background-color: white;
+ 
+    margin-left: 10px;
+    border-top-left-radius: 0px;
+    border-top-right-radius: 0px;
+    border-bottom-left-radius: 50%;
+    border-bottom-right-radius: 50%;
+    height: 3rem;
+    width: 3rem;
+}
+.card-style:hover #card-img{
+    background-color: var(--d_blue);
+    margin-left: 10px;
+
+}
+.card-style:hover #card-text{
+    color: var(--d_blue);
+}
+.fea p:hover{
+    text-decoration: underline;
+    text-underline-offset: 0.4rem;
+}
+#card-text{
+    color: white;
+}
+#card-text:hover{
+    color: var(--d_blue);
+}
+
+
+
