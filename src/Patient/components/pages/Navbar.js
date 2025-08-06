@@ -1,23 +1,20 @@
-import React, { useEffect, useState } from 'react';
-import logo from '../image/mianlogo.png';
-import '../css/Navbar.css';
-import { BsSearch } from 'react-icons/bs';
-import { Link } from 'react-router-dom';
-import { LinkContainer } from 'react-router-bootstrap'; // Import LinkContainer
-import Marquee from './Marquee';
-import NavDropdown from 'react-bootstrap/NavDropdown';
-import { useAuth } from '../../AuthContext';
 import { get, ref } from 'firebase/database';
-import { database } from '../Firebase/firebase.config';
-import { LuUserCircle2 } from "react-icons/lu";
-import { LuUserCog } from "react-icons/lu";
-import { FaUserAltSlash } from "react-icons/fa";
+import { useEffect, useState } from 'react';
+import NavDropdown from 'react-bootstrap/NavDropdown';
 import { BsCalendar2Plus } from "react-icons/bs";
-import { MdOutlineWorkHistory } from "react-icons/md";
-import { TbReportSearch } from "react-icons/tb";
-import { VscGitPullRequestGoToChanges } from "react-icons/vsc";
+import { FaUserAltSlash } from "react-icons/fa";
 import { FiUserPlus } from "react-icons/fi";
 import { IoChatbubbleEllipsesOutline } from "react-icons/io5";
+import { LuUserCircle2, LuUserCog } from "react-icons/lu";
+import { MdOutlineWorkHistory } from "react-icons/md";
+import { VscGitPullRequestGoToChanges } from "react-icons/vsc";
+import { LinkContainer } from 'react-router-bootstrap'; // Import LinkContainer
+import { Link } from 'react-router-dom';
+import { useAuth } from '../../AuthContext';
+import '../css/Navbar.css';
+import { database } from '../Firebase/firebase.config';
+import logo from '../image/mianlogo.png';
+import Marquee from './Marquee';
 
 const Navbar = () => {
   const { user, logout } = useAuth();
@@ -98,16 +95,17 @@ const Navbar = () => {
                   <Link className="nav-link" to="/Renovation">
                     Hospital/Book OPD
                   </Link>
-                  <Link className="nav-link" to="/Yoga">
-                    Yoga And Wellness
-                  </Link>
-                  <Link className="nav-link" to="/Placement">
+                  {/* <Link className="nav-link" to="/Medical-Career">
+                   Medical Career 
+                  </Link> */}
+                  {/* <Link className="nav-link" to="/Placement">
                     Placement
-                  </Link>
-                  <Link className="nav-link" to="/DoctorArticles">
+                  </Link> */}
+                  {/* <Link className="nav-link" to="/DoctorArticles">
                     Articles / News
-                  </Link>
-                  <NavDropdown title="International Training" id="basic-nav-dropdown" className="custom-dropdown">
+                  </Link> */}
+
+                  {/* <NavDropdown title="  Medical Career " id="basic-nav-dropdown" className="custom-dropdown">
                     <LinkContainer to="/USACourses" className='p-2 m-2'>
                       <NavDropdown.Item>America / U.S.A.</NavDropdown.Item>
                     </LinkContainer>
@@ -121,7 +119,75 @@ const Navbar = () => {
                     <LinkContainer to="/WorkExperience">
                       <NavDropdown.Item>Work experience + training</NavDropdown.Item>
                     </LinkContainer>
-                  </NavDropdown>
+                  </NavDropdown> */}
+
+                  <NavDropdown title="Medical Career" id="medical-career-dropdown" className="custom-dropdown">
+  {/* Doctor submenu */}
+  <NavDropdown title="Doctor" id="doctor-submenu" drop="end" className="nested-dropdown">
+    <LinkContainer to="/doctor/usa">
+      <NavDropdown.Item>USA</NavDropdown.Item>
+    </LinkContainer>
+    <LinkContainer to="/doctor/germany">
+      <NavDropdown.Item>Germany</NavDropdown.Item>
+    </LinkContainer>
+    <LinkContainer to="/doctor/australia">
+      <NavDropdown.Item>Australia</NavDropdown.Item>
+    </LinkContainer>
+    <LinkContainer to="/doctor/others">
+      <NavDropdown.Item>Other Countries</NavDropdown.Item>
+    </LinkContainer>
+  </NavDropdown>
+
+  {/* Dentist submenu */}
+  <NavDropdown title="Dentist" id="dentist-submenu" drop="end" className="nested-dropdown">
+    <LinkContainer to="/dentist/usa">
+      <NavDropdown.Item>USA</NavDropdown.Item>
+    </LinkContainer>
+    <LinkContainer to="/dentist/germany">
+      <NavDropdown.Item>Germany</NavDropdown.Item>
+    </LinkContainer>
+    <LinkContainer to="/dentist/australia">
+      <NavDropdown.Item>Australia</NavDropdown.Item>
+    </LinkContainer>
+    <LinkContainer to="/dentist/others">
+      <NavDropdown.Item>Other Countries</NavDropdown.Item>
+    </LinkContainer>
+  </NavDropdown>
+
+  {/* Nurse submenu */}
+  <NavDropdown title="Nurse" id="nurse-submenu" drop="end" className="nested-dropdown">
+    <LinkContainer to="/nurse/usa">
+      <NavDropdown.Item>USA</NavDropdown.Item>
+    </LinkContainer>
+    <LinkContainer to="/nurse/germany">
+      <NavDropdown.Item>Germany</NavDropdown.Item>
+    </LinkContainer>
+    <LinkContainer to="/nurse/australia">
+      <NavDropdown.Item>Australia</NavDropdown.Item>
+    </LinkContainer>
+    <LinkContainer to="/nurse/others">
+      <NavDropdown.Item>Other Countries</NavDropdown.Item>
+    </LinkContainer>
+  </NavDropdown>
+
+  {/* PharmaMedical submenu */}
+  <NavDropdown title="PharmaMedical" id="pharma-submenu" drop="end" className="nested-dropdown">
+    <LinkContainer to="/pharma/usa">
+      <NavDropdown.Item>USA</NavDropdown.Item>
+    </LinkContainer>
+    <LinkContainer to="/pharma/germany">
+      <NavDropdown.Item>Germany</NavDropdown.Item>
+    </LinkContainer>
+    <LinkContainer to="/pharma/australia">
+      <NavDropdown.Item>Australia</NavDropdown.Item>
+    </LinkContainer>
+    <LinkContainer to="/pharma/others">
+      <NavDropdown.Item>Other Countries</NavDropdown.Item>
+    </LinkContainer>
+  </NavDropdown>
+</NavDropdown>
+
+
 
 
 

@@ -1,0 +1,23 @@
+/* Ensure dropdowns are visible and styled well */
+.custom-dropdown .dropdown-menu {
+  background-color: #f8f9fa;
+  border-radius: 8px;
+  padding: 10px;
+}
+
+/* Nested dropdown handling */
+.nested-dropdown .dropdown-menu {
+  position: absolute;
+  left: 100%;
+  top: 0;
+  margin-top: 0;
+}
+
+/* Responsive fix for mobile */
+@media (max-width: 768px) {
+  .nested-dropdown .dropdown-menu {
+    position: static;
+    float: none;
+    width: 100%;
+  }
+}

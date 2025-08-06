@@ -1,4 +1,3 @@
-import React from 'react'
 import '../css/footer.css';
 
 const Footer = () => {
@@ -12,6 +11,7 @@ const Footer = () => {
                     <ul className="links">
                         <li><a href="/About">About</a></li>
                         <li><a href="/contact">Contact</a></li>
+                        <li><a href='/'>yoga and Wellness</a></li>
 
                     </ul>
                 </div>
